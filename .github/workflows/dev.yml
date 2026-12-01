@@ -1,7 +1,7 @@
 name: "feature serving workflow"
 
 on:
-    push:
+    pull:
         branches:
             - main
 
