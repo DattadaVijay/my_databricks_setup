@@ -23,6 +23,14 @@ jobs:
             - name: checkout_repo
               uses: actions/checkout@v4
 
+            - name: install python 3.11
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.11"
+
+            - name: install datacontract_cli
+              run: "datacontract-cli[databricks]"
+
             - name: setup databricks-cli
               uses: databricks/setup-cli@main
 
@@ -32,8 +40,9 @@ jobs:
             - name: databricks bundle deploy
               run: databricks bundle deploy --target dev --auto-approve
 
-            - name: databricks bundle run
-              run: databricks bundle run sample_job --target dev
-
             - name: datacontract linting
               run: datacontract lint ../fixtures/datacontract.yaml
+
+            - name: datacontract test
+              run: datacontract test ../fixtures/datacontract.yaml
+
