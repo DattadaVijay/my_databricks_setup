@@ -1,9 +1,9 @@
 name: "feature serving workflow"
 
 on:
-    pull:
-        branches:
-            - main
+  pull_request:
+    branches:
+      - main
 
     workflow_dispatch:
 
