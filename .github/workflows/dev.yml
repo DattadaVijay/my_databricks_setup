@@ -15,6 +15,9 @@ jobs:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
           DATABRICKS_AUTH_TYPE: pat
+          DATACONTRACT_DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATACONTRACT_DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
 
         steps:
             - name: checkout_repo
@@ -31,3 +34,6 @@ jobs:
 
             - name: databricks bundle run
               run: databricks bundle run sample_job --target dev
+
+            - name: datacontract linting
+              run: datacontract lint ../fixtures/datacontract.yaml

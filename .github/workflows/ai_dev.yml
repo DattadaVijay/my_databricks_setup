@@ -1,9 +1,7 @@
 name: "Rag Workflow"
 
 on:
-   workflow_dispatch
-
-    workflow_dispatch:
+   workflow_dispatch:
 
 jobs:
     deploy:
