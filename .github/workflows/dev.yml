@@ -41,8 +41,8 @@ jobs:
               run: databricks bundle deploy --target dev --auto-approve
 
             - name: datacontract linting
-              run: datacontract lint ../fixtures/datacontract.yaml
+              run: datacontract lint fixtures/datacontract.yaml
 
             - name: datacontract test
-              run: datacontract test ../fixtures/datacontract.yaml
+              run: datacontract test fixtures/datacontract.yaml
 
